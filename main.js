@@ -58,7 +58,7 @@
       'gold     nordic championships 2025, k4 500 m',
       'podium   norwegian championships, k1 1000 m',
       'focus    u23 world championships · la 2028',
-      'medals   34 at national and nordic championships (10 gold, 15 silver, 9 bronze)',
+      'medals   34 of them, tucked away somewhere in here',
     ].join('\n'),
     'stack.txt': [
       'python   uv, fastapi, langchain, spacy',
@@ -67,7 +67,63 @@
       'also     docker, git, linux, c, java',
     ].join('\n'),
     'secret.txt': null,
+    // Easter egg: hidden from plain `ls` and from `help`. Found with `ls -a`.
+    '.medals': [
+      '34 championship medals · 10 🥇 · 15 🥈 · 9 🥉',
+      '',
+      '2026',
+      '  🥈 K4 200 m   norwegian championships, team boats',
+      '',
+      '2025',
+      '  🥇 K4 500 m   nordic championships',
+      '  🥉 K2 1000 m  nordic championships',
+      '  🥉 K1 1000 m  nordic championships',
+      '  🥈 K2 200 m   norwegian championships, team boats',
+      '',
+      '2024',
+      '  🥉 K4 500 m   nordic championships',
+      '  🥉 K2 500 m   norwegian championships, team boats',
+      '  🥉 K1 1000 m  norwegian championships',
+      '',
+      '2023',
+      '  🥉 K4 1000 m  nordic championships',
+      '  🥉 K4 200 m   norwegian championships, team boats',
+      '',
+      '2022',
+      '  🥈 K1 21 km   nordic marathon championships',
+      '  🥇 K4 200 m   norwegian championships, team boats',
+      '  🥇 K2 500 m   norwegian championships, team boats',
+      '  🥇 K4 1000 m  norwegian championships, team boats',
+      '  🥇 K2 1000 m  norwegian championships, team boats',
+      '  🥈 K2 200 m   norwegian championships, team boats',
+      '  🥈 K4 500 m   norwegian championships, team boats',
+      '  🥈 K2 5000 m  norwegian championships, team boats',
+      '  🥉 K1 1000 m  norwegian championships',
+      '  🥉 K1 5000 m  norwegian championships',
+      '  🥈 K1 21 km   norwegian marathon championships',
+      '',
+      '2021',
+      '  🥇 K4 1000 m  norwegian championships, team boats',
+      '  🥈 K4 200 m   norwegian championships, team boats',
+      '  🥈 K4 500 m   norwegian championships, team boats',
+      '',
+      '2020',
+      '  🥈 K1 200 m   norwegian championships, team boats',
+      '  🥈 K1 500 m   norwegian championships, team boats',
+      '  🥇 K4 200 m   norwegian championships',
+      '  🥇 K4 500 m   norwegian championships',
+      '  🥈 K2 200 m   norwegian championships',
+      '  🥈 K2 500 m   norwegian championships',
+      '  🥈 K1 3500 m  norwegian short-course marathon championships',
+      '  🥈 K1 11 km   norwegian marathon championships',
+      '',
+      '2019',
+      '  🥇 K4 200 m   norwegian championships',
+      '  🥇 K4 500 m   norwegian championships',
+    ].join('\n'),
   };
+
+  const visible = (name) => !name.startsWith('.');
 
   function goTo(id, focus) {
     closeTerm();
@@ -110,15 +166,25 @@
       ].join('\n'));
     },
     whoami() { print('gudmund lønning staupe. informatics msc at uio, k1 sprint kayaker.'); },
-    ls() { print(Object.keys(files).join('    ')); },
+    ls(args) {
+      const all = args.some((a) => /^-\w*a/.test(a));
+      print(Object.keys(files).filter((f) => all || visible(f)).join('    '));
+    },
     cat(args) {
       const name = args[0];
       if (!name) return print('usage: cat <file>', 'err');
       if (!(name in files)) return print(`cat: ${name}: no such file`, 'err');
       if (name === 'secret.txt') return print("the secret is matching the stroke in front of you. type 'paddle'.", 'ok');
+      if (name === '.medals') return commands.medals();
       print(files[name]);
     },
     projects: listProjects,
+    // Hidden commands (not in `help`).
+    medals() {
+      print('🏆 you found the trophy cabinet.', 'ok');
+      print(files['.medals']);
+    },
+    trophies() { commands.medals(); },
     paddle() { goTo('game', document.getElementById('game-canvas')); },
     race() { commands.paddle(); },
     contact() {
