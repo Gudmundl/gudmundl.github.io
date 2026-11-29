@@ -1,0 +1,739 @@
+/* Colours taken from the kayak: hull Dark Green 6020, stripes Green POR 6029
+   and Light Green 6018, cockpit and underside Black 9004. */
+:root {
+  --black: #181818;
+  --bg: #101311;
+  --surface: #171c19;
+  --surface-2: #202722;
+  --hull: #48554c;        /* Dark Green 6020 */
+  --green: #348860;       /* Green POR 6029 */
+  --lime: #64ac6b;        /* Light Green 6018 */
+  --lime-hi: #7cc283;
+  --line: #27302a;
+  --line-hover: #48554c;
+  --fg: #eef3ef;
+  --soft: #c5d0c8;
+  --dim: #8e9b93;
+  --warn: #f0b45a;
+  --accent: var(--lime);
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --pad-x: clamp(20px, 5vw, 64px);
+
+  /* The twin side stripe, as a reusable background. */
+  --pinstripe: linear-gradient(var(--green) 0 2px, transparent 2px 4px, var(--lime) 4px 6px);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+::selection { background: var(--green); color: #fff; }
+
+kbd {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  padding: 1px 6px;
+  border: 1px solid var(--line-hover);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  color: var(--soft);
+  background: var(--black);
+}
+
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  /* Shown if WebGL isn't available. */
+  background: radial-gradient(120% 90% at 80% 10%, #0f4a4c 0%, #0a2a30 45%, #0a1a1c 100%);
+  touch-action: pan-y; /* vertical swipes scroll, sideways drags make waves */
+}
+
+#ocean, #foam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.no-webgl #ocean { display: none; }
+
+/* Keeps the text readable over bright water and fades the hero into the page. */
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(12, 15, 13, .78) 0%, rgba(12, 15, 13, .4) 42%, rgba(12, 15, 13, 0) 68%),
+    linear-gradient(180deg, rgba(16, 19, 17, 0) 80%, var(--bg) 100%);
+}
+
+@media (max-width: 720px) {
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(12, 15, 13, .62) 0%, rgba(12, 15, 13, .5) 58%, rgba(12, 15, 13, .08) 80%, var(--bg) 100%);
+  }
+}
+
+.nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px var(--pad-x);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; transition: color .15s; }
+.nav a:hover { color: var(--lime); }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--soft);
+  font-weight: 600;
+}
+
+/* A tiny kayak, seen from above. */
+.brand::before {
+  content: "";
+  width: 34px;
+  height: 7px;
+  background:
+    radial-gradient(ellipse 5px 3px at 46% 50%, var(--black) 98%, transparent) ,
+    linear-gradient(90deg, transparent 4%, var(--green) 4% 40%, transparent 40%) center / 100% 2px no-repeat,
+    var(--hull);
+  clip-path: polygon(0 50%, 46% 0, 100% 50%, 46% 100%);
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: clamp(92px, 17vh, 170px);
+  max-width: 660px;
+  pointer-events: none;
+  text-shadow: 0 2px 24px rgba(8, 10, 9, .65);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .03em;
+  color: var(--lime);
+}
+
+.kicker::before {
+  content: "";
+  width: 28px;
+  height: 6px;
+  background: var(--pinstripe);
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(40px, 6.6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.bio {
+  margin: 0 0 26px;
+  max-width: 56ch;
+  font-size: clamp(16px, 1.55vw, 19px);
+  color: var(--soft);
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+
+.links a {
+  pointer-events: auto;
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--hull);
+  border-radius: 999px;
+  background: rgba(16, 19, 17, .6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-decoration: none;
+  text-shadow: none;
+  transition: border-color .15s, background .15s, color .15s;
+}
+
+.links a:hover { border-color: var(--lime); background: rgba(100, 172, 107, .16); color: #fff; }
+
+/* ---------- sections ---------- */
+
+section, footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(64px, 10vh, 108px) var(--pad-x) 0;
+}
+
+/* The kayak's sheer line: two pinstripes that dip like the hull's side profile. */
+main section::before,
+footer::before {
+  content: "";
+  display: block;
+  height: 22px;
+  margin-bottom: clamp(28px, 4vh, 44px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 22' preserveAspectRatio='none'%3E%3Cpath d='M0 7 H430 C560 7 600 17 720 17 H1000' fill='none' stroke='%23348860' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 11 H430 C560 11 600 21 720 21 H1000' fill='none' stroke='%2364ac6b' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--lime);
+}
+
+h2 {
+  margin: 0 0 24px;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-style: italic;
+}
+
+h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.3; }
+
+.lead { margin: -8px 0 28px; max-width: 64ch; color: var(--soft); font-size: 17px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+}
+
+.card, .panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #1b221e 0%, var(--surface) 60%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px 24px 28px;
+}
+
+/* Side stripe along the bottom of each card, like the hull's. */
+.card::after, .panel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--pinstripe);
+  transform-origin: left;
+  transform: scaleX(.22);
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color .2s, transform .2s;
+}
+
+.card:hover { border-color: var(--hull); transform: translateY(-2px); }
+.card:hover::after, .panel:hover::after { transform: scaleX(1); }
+.card h3 { margin: 0; font-size: 19px; font-style: italic; }
+.card p { margin: 0; color: var(--dim); font-size: 15px; }
+.panel h3 { font-style: italic; }
+
+/* Badges look like the black cockpit with its white speed marks. */
+.badge {
+  align-self: flex-start;
+  position: relative;
+  padding: 4px 12px 4px 31px;
+  border-radius: 12px;
+  background: var(--black);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--fg) !important;
+}
+
+.badge::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 12px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: linear-gradient(90deg, transparent, #fff) 0 0 / 100% 1.5px no-repeat,
+              linear-gradient(90deg, transparent, var(--lime)) 0 100% / 100% 1.5px no-repeat;
+  transform: skewX(-25deg);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+
+.panel p { margin: 0 0 22px; color: var(--dim); }
+.panel p:last-child { margin-bottom: 0; }
+
+.results, .edu { list-style: none; margin: 0; padding: 0; }
+
+.results li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.results li:first-child { border-top: 0; padding-top: 4px; }
+
+.results .label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--lime);
+  padding-top: 3px;
+}
+
+.edu li { display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid var(--line); }
+.edu li:first-child { border-top: 0; padding-top: 4px; }
+.edu span { color: var(--dim); font-size: 15px; }
+
+/* ---------- medals ---------- */
+
+.medals {
+  position: relative;
+  margin-top: 16px;
+  padding: 24px 24px 30px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(165deg, #1b221e 0%, var(--surface) 60%);
+  overflow: hidden;
+}
+
+.medals::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--pinstripe);
+}
+
+.medals-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 8px;
+}
+
+.medals-head h3 { margin: 0; font-style: italic; }
+
+.medal-count { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; color: var(--dim); font-family: var(--mono); font-size: 13px; }
+.medal-count li { display: inline-flex; align-items: center; gap: 7px; }
+.medal-count b { color: var(--fg); font-size: 16px; }
+
+.medal {
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .25), 0 0 0 2px rgba(255, 255, 255, .06);
+}
+
+.medal.gold { background: radial-gradient(circle at 35% 30%, #fff3b8, #d9b44a 55%, #a7822a); }
+.medal.silver { background: radial-gradient(circle at 35% 30%, #ffffff, #c3ccd2 55%, #8a949b); }
+.medal.bronze { background: radial-gradient(circle at 35% 30%, #ffd9b8, #c0814f 55%, #8a5630); }
+
+.medal-years { margin: 0; padding: 0; list-style: none; }
+
+.medal-year {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.year-label {
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--lime);
+}
+
+.year-events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px 24px;
+}
+
+.medal-event p {
+  margin: 0 0 6px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.medal-event ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.medal-event li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.medal-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 8px 0;
+  color: var(--lime);
+  font-family: var(--mono);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.medal-more summary::-webkit-details-marker { display: none; }
+.medal-more summary::before { content: "▸"; transition: transform .2s; }
+.medal-more[open] summary::before { transform: rotate(90deg); }
+.medal-more summary:hover { color: var(--lime-hi); }
+.medal-more[open] summary { margin-bottom: 4px; }
+
+@media (max-width: 560px) {
+  .medal-year { grid-template-columns: 1fr; gap: 8px; }
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 18px;
+  margin: 0;
+}
+
+.stack dt { font-family: var(--mono); font-size: 13px; color: var(--lime); padding-top: 2px; }
+.stack dd { margin: 0; color: var(--soft); }
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #0d1a10;
+  font: 700 14px var(--sans);
+  font-style: italic;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 var(--green);
+  transition: transform .15s, background .15s;
+}
+
+.button:hover { background: var(--lime-hi); transform: translateY(-1px); }
+
+/* ---------- game ---------- */
+
+.game-wrap {
+  position: relative;
+  border: 1px solid var(--black);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--black);
+  box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0, 0, 0, .35);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 46vw, 480px);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+#game-canvas:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--lime); }
+
+.game-pad { display: none; }
+
+@media (hover: none) {
+  .game-pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .game-pad button {
+    padding: 18px;
+    border: 0;
+    background: var(--surface-2);
+    color: var(--fg);
+    font: 600 15px var(--mono);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .game-pad button:first-child { border-right: 1px solid var(--line); }
+  .game-pad button:active { background: var(--green); }
+}
+
+.game-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.game-status { min-height: 1.6em; margin: 12px 0 0; color: var(--soft); font-family: var(--mono); font-size: 14px; }
+
+/* ---------- footer ---------- */
+
+footer { padding-bottom: 64px; }
+
+.social { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 18px 0 0; font-family: var(--mono); font-size: 14px; }
+.social a { color: var(--soft); text-decoration: none; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+.social a::before { content: "→ "; color: var(--lime); }
+.social a:hover { color: var(--fg); border-bottom-color: var(--lime); }
+
+.fineprint {
+  margin: 72px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.link-btn:hover { color: var(--lime); }
+
+/* ---------- terminal ---------- */
+
+.term-toggle {
+  position: fixed;
+  z-index: 10;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vh, 28px);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--hull);
+  background: rgba(24, 24, 24, .9);
+  color: var(--lime);
+  font: 700 15px var(--mono);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform .15s, border-color .15s;
+}
+
+.term-toggle:hover { transform: translateY(-2px); border-color: var(--lime); }
+
+.term {
+  position: fixed;
+  z-index: 11;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vh, 28px);
+  width: min(580px, calc(100vw - 32px));
+  height: min(400px, 62vh);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(20, 22, 21, .95);
+  border: 1px solid var(--hull);
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  animation: pop .18s ease-out;
+}
+
+.term::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  border-radius: 0 0 12px 12px;
+  background: var(--pinstripe);
+  opacity: .8;
+}
+
+.term[hidden] { display: none; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--hull); }
+.dots i:first-child { background: var(--lime); }
+.dots i:nth-child(2) { background: var(--green); }
+.term-title { flex: 1; text-align: center; }
+
+.term-close {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.term-close:hover { color: var(--fg); }
+
+.term-out {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-out p { margin: 0; }
+.term-out .cmd::before { content: "$ "; color: var(--lime); }
+.term-out .dim { color: var(--dim); }
+.term-out .ok { color: var(--lime); }
+.term-out .err { color: var(--warn); }
+.term-out a { color: var(--lime); }
+
+.term-line { display: flex; gap: 8px; padding: 6px 14px 16px; }
+.prompt { color: var(--lime); white-space: nowrap; }
+
+.term-line input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  caret-color: var(--lime);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 720px) {
+  .nav ul { display: none; }
+  .term { left: 16px; right: 16px; width: auto; height: 58vh; }
+  .prompt { font-size: 12px; }
+  .game-bar .button { width: 100%; }
+  /* Touch screens can't hover, so show the full stripe. */
+  .card::after, .panel::after { transform: none; }
+}
+
+@media (hover: none) {
+  .card::after, .panel::after { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .term { animation: none; }
+  .card:hover, .button:hover, .term-toggle:hover { transform: none; }
+  .card::after, .panel::after { transition: none; }
+}

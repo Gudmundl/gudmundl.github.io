@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The kayak from above, corner to corner, in its own colours. -->
+  <rect width="64" height="64" rx="14" fill="#101311"/>
+  <g transform="rotate(-45 32 32)">
+    <path d="M2 32 Q20 26.6 30 26 Q44 26.8 62 32 Q44 37.2 30 38 Q20 37.4 2 32 Z" fill="#48554c"/>
+    <path d="M5 32 L23 30.9 L23 33.1 Z" fill="#348860"/>
+    <path d="M23 32 Q26 26.4 31 26.5 L35 27 Q37 28.4 37 32 Q37 35.6 35 37 L31 37.5 Q26 37.6 23 32 Z" fill="#181818"/>
+    <path d="M26 29.4 H31.5 M26 34.6 H31.5" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"/>
+    <path d="M7 32 H22" stroke="#64ac6b" stroke-width="0.7"/>
+  </g>
+</svg>
