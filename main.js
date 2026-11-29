@@ -61,10 +61,13 @@
       'medals   34 of them, tucked away somewhere in here',
     ].join('\n'),
     'stack.txt': [
-      'python   uv, fastapi, langchain, spacy',
-      'ts / js  react, node.js, uplot',
-      'data     postgresql, chromadb, azure ai search',
-      'also     docker, git, linux, c, java',
+      'llms     local inference (ollama · gemma 4), nb-whisper, structured output, langchain, playwright',
+      'rag      langchain + chromadb + azure ai search · faiss + spacy · inverted indexes from scratch',
+      'backend  python (fastapi, uv, httpx, numpy) · java (spring boot)',
+      'frontend typescript, react, tanstack query · highcharts, uplot · webgl shaders',
+      'data     postgresql, sqlite, garmin fit time series',
+      'cloud    azure, google cloud · dhis2, garmin connect',
+      'systems  c, linux, docker, git',
     ].join('\n'),
     'secret.txt': null,
     // Easter egg: hidden from plain `ls` and from `help`. Found with `ls -a`.
